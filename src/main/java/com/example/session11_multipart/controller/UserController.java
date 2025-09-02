@@ -1,7 +1,7 @@
 package com.example.session11_multipart.controller;
 
-import com.example.session11_multipart.model.User;
-import com.example.session11_multipart.model.dto.UserLogin;
+import com.example.session11_multipart.model.entity.User;
+import com.example.session11_multipart.model.dto.UserLoginDTO;
 import com.example.session11_multipart.model.dto.UserRegisterDTO;
 import com.example.session11_multipart.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import javax.servlet.http.Cookie;
-import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import javax.validation.Valid;
 
 @Controller
@@ -27,12 +27,12 @@ public class UserController {
 
     @GetMapping("/login")
     public String login(Model model) {
-        model.addAttribute("userLogin", new UserLogin());
+        model.addAttribute("userLogin", new UserLoginDTO());
         return "auth/login";
     }
 
     @PostMapping("/login")
-    public String handleLogin(HttpServletResponse response, @Valid @ModelAttribute UserLogin userLogin,
+    public String handleLogin(HttpSession session, @Valid @ModelAttribute UserLoginDTO userLogin,
                               BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("userLogin", userLogin);
@@ -40,15 +40,11 @@ public class UserController {
         }
         User user = userService.login(userLogin);
         if (user != null) {
-            Cookie cookie = new Cookie("user", user.getUsername());
-            cookie.setPath("/");
-            cookie.setMaxAge(60 * 60 * 24);
-            response.addCookie(cookie);
-            model.addAttribute("user", user);
-            return "redirect:/";
-        } else {
-            model.addAttribute("userLogin", userLogin);
-            model.addAttribute("message", "Username or password is incorrect");
+           session.setAttribute("userLogin", user);
+            return "redirect:/products";
+        }else {
+            model.addAttribute("userLogin" , userLogin);
+            model.addAttribute("message" , "Username or password is incorrect");
             return "auth/login";
         }
     }

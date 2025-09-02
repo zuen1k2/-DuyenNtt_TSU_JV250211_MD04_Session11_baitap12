@@ -1,7 +1,7 @@
 package com.example.session11_multipart.service;
 
-import com.example.session11_multipart.model.User;
-import com.example.session11_multipart.model.dto.UserLogin;
+import com.example.session11_multipart.model.entity.User;
+import com.example.session11_multipart.model.dto.UserLoginDTO;
 import com.example.session11_multipart.model.dto.UserRegisterDTO;
 import com.example.session11_multipart.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +20,7 @@ public class UserService {
         return userRepository.findUserByUsername(username) != null;
     }
 
-    public User login(UserLogin userLogin){
+    public User login(UserLoginDTO userLogin){
        return userRepository.login(userLogin.getUsername(), userLogin.getPassword());
     }
     public User register(UserRegisterDTO userRegisterDTO){

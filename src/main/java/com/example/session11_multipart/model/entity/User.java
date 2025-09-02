@@ -1,4 +1,4 @@
-package com.example.session11_multipart.model;
+package com.example.session11_multipart.model.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

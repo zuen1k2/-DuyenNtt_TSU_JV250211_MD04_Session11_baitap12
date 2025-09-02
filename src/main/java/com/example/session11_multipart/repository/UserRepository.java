@@ -1,6 +1,6 @@
 package com.example.session11_multipart.repository;
 
-import com.example.session11_multipart.model.User;
+import com.example.session11_multipart.model.entity.User;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
